@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/container-queries";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-headline: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-label: var(--font-inter);
+  
+  --color-primary: #0f46bd;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #0F766E;
+  --color-secondary-foreground: #ffffff;
+  
+  --color-background: #f6f6f8;
+  --color-foreground: #0f172a;
+  
+  --color-surface: #ffffff;
+  --color-surface-container-low: #f6f6f8;
+  --color-outline: #E2E8F0;
+  --color-on-surface-variant: #64748b;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  
+  /* shadcn/ui specific mappings */
+  --color-border: var(--color-outline);
+  --color-input: var(--color-outline);
+  --color-ring: var(--color-primary);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-foreground);
+  --color-muted: var(--color-surface-container-low);
+  --color-muted-foreground: var(--color-on-surface-variant);
+  --color-accent: var(--color-secondary);
+  --color-accent-foreground: var(--color-secondary-foreground);
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-outline outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@utility shadow-solid {
+  box-shadow: 4px 4px 0px #0f46bd;
+}
+
+@utility shadow-solid-hover {
+  &:hover {
+    box-shadow: 2px 2px 0px #0f46bd;
+    transform: translate(2px, 2px);
+  }
+  &:active {
+    box-shadow: 0px 0px 0px #0f46bd;
+    transform: translate(4px, 4px);
+  }
+}
+
+@utility shadow-outline-solid {
+  box-shadow: 4px 4px 0px #E2E8F0;
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility min-h-safe {
+  min-height: calc(100vh - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+}
+
+@utility blueprint-grid {
+  background-image: radial-gradient(#cbd5e0 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
